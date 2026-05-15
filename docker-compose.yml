@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5251:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    # We use a custom name to make it easier to find if needed
+    container_name: signalr_backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    container_name: signalr_frontend
